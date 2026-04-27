@@ -20,6 +20,7 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
+        android:id="@+id/cartBackBtn"
         android:layout_width="32dp"
         android:layout_height="32dp"
         android:layout_marginStart="16dp"
@@ -51,7 +52,7 @@
             android:id="@+id/totalPriceText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="$232.35"
+            android:text="₹0.00"
             android:textColor="@color/white"
             android:textSize="24sp"
             android:textStyle="bold" />

@@ -85,6 +85,7 @@
         app:layout_constraintTop_toTopOf="@id/profileCurveCard">
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/personalDetailsBtn"
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="match_parent"
             android:layout_height="60dp"
@@ -96,6 +97,7 @@
             app:iconTint="@color/black" />
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/myOrdersBtn"
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="match_parent"
             android:layout_height="60dp"

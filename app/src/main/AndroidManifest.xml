@@ -35,6 +35,8 @@
         <activity android:name=".CheckoutActivity" android:exported="false" />
         <activity android:name=".OrderPlacedActivity" android:exported="false" />
         <activity android:name=".CategoryActivity" android:exported="false" />
+        <activity android:name=".PersonalDetailsActivity" android:exported="false" />
+        <activity android:name=".UserOrdersActivity" android:exported="false" />
         
         <!-- Admin Section -->
         <activity android:name=".AdminMainActivity" android:exported="false" />

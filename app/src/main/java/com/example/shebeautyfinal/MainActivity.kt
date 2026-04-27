@@ -52,7 +52,7 @@ class MainActivity : AppCompatActivity() {
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_home -> true
-                R.id.nav_categories -> {
+                R.id.nav_wishlist -> {
                     startActivity(Intent(this, WishlistActivity::class.java))
                     true
                 }
@@ -114,8 +114,8 @@ class MainActivity : AppCompatActivity() {
 
     private fun addDummyProducts() {
         val dummy = listOf(
-            Product("1", "Matte Lipstick", "She Beauty", 599.0, "https://via.placeholder.com/150", "Makeup", "Best matte lipstick"),
-            Product("2", "Face Serum", "She Beauty", 899.0, "https://via.placeholder.com/150", "Skincare", "Glowing skin serum")
+            Product("1", "Matte Lipstick", "She Beauty", 599.0, "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?q=80&w=400&auto=format&fit=crop", "Makeup", "Best matte lipstick"),
+            Product("2", "Face Serum", "She Beauty", 899.0, "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=400&auto=format&fit=crop", "Skincare", "Glowing skin serum")
         )
         productAdapter.updateProducts(dummy)
     }

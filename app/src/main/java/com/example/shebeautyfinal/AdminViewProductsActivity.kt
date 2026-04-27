@@ -1,6 +1,7 @@
 package com.example.shebeautyfinal
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -16,16 +17,21 @@ class AdminViewProductsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityAdminViewProductsBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        try {
+            binding = ActivityAdminViewProductsBinding.inflate(layoutInflater)
+            setContentView(binding.root)
 
-        database = FirebaseDatabase.getInstance().getReference("Products")
+            database = FirebaseDatabase.getInstance().getReference("Products")
 
-        setupRecyclerView()
-        fetchProducts()
+            setupRecyclerView()
+            fetchProducts()
 
-        binding.backBtn.setOnClickListener {
-            finish()
+            binding.backBtn.setOnClickListener {
+                finish()
+            }
+        } catch (e: Exception) {
+            Log.e("AdminViewProducts", "Error in onCreate: ${e.message}")
+            Toast.makeText(this, "Critical error: ${e.message}", Toast.LENGTH_LONG).show()
         }
     }
 
@@ -41,17 +47,22 @@ class AdminViewProductsActivity : AppCompatActivity() {
         binding.progressBar.visibility = View.VISIBLE
         database.addValueEventListener(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
-                binding.progressBar.visibility = View.GONE
-                productList.clear()
-                for (postSnapshot in snapshot.children) {
-                    val product = postSnapshot.getValue(Product::class.java)
-                    product?.let { productList.add(it) }
+                try {
+                    binding.progressBar.visibility = View.GONE
+                    productList.clear()
+                    for (postSnapshot in snapshot.children) {
+                        val product = postSnapshot.getValue(Product::class.java)
+                        product?.let { productList.add(it) }
+                    }
+                    adapter.updateProducts(productList)
+                } catch (e: Exception) {
+                    Log.e("AdminViewProducts", "Error parsing data: ${e.message}")
                 }
-                adapter.updateProducts(productList)
             }
 
             override fun onCancelled(error: DatabaseError) {
                 binding.progressBar.visibility = View.GONE
+                Log.e("AdminViewProducts", "Database error: ${error.message}")
             }
         })
     }

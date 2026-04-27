@@ -37,14 +37,17 @@ class CartActivity : AppCompatActivity() {
             }
         }
 
-        binding.cartTitle.setOnClickListener {
-             finish()
+        // Redirect Back button to MainActivity
+        binding.cartBackBtn.setOnClickListener {
+            val intent = Intent(this, MainActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            startActivity(intent)
+            finish()
         }
     }
 
     private fun setupRecyclerView() {
         cartAdapter = CartAdapter(cartList) { productId ->
-            // Delete functionality on long click
             firebaseHelper.removeFromCart(productId) { success ->
                 if (success) {
                     Toast.makeText(this, "Item removed", Toast.LENGTH_SHORT).show()
@@ -72,7 +75,7 @@ class CartActivity : AppCompatActivity() {
                 cartAdapter.updateItems(cartList)
                 
                 if (cartList.isEmpty()) {
-                    binding.totalPriceText.text = "₹0.0"
+                    binding.totalPriceText.text = "₹0.00"
                 }
             }
 

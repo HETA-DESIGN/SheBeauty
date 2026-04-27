@@ -38,7 +38,6 @@ class WishlistActivity : AppCompatActivity() {
     }
 
     private fun fetchWishlistProducts() {
-        // Show loading if you have a progress bar
         database.addValueEventListener(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 wishlistProducts.clear()
@@ -48,7 +47,7 @@ class WishlistActivity : AppCompatActivity() {
                 }
                 
                 if (wishlistProducts.isEmpty()) {
-                    Toast.makeText(this@WishlistActivity, "Wishlist is empty", Toast.LENGTH_SHORT).show()
+                    // Optional: Handle empty state
                 }
                 productAdapter.updateProducts(wishlistProducts)
             }
@@ -60,7 +59,8 @@ class WishlistActivity : AppCompatActivity() {
     }
 
     private fun setupBottomNavigation() {
-        binding.bottomNavigation.selectedItemId = R.id.nav_categories
+        // Updated to nav_wishlist to match bottom_nav_menu.xml
+        binding.bottomNavigation.selectedItemId = R.id.nav_wishlist
 
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
@@ -69,6 +69,7 @@ class WishlistActivity : AppCompatActivity() {
                     finish()
                     true
                 }
+                R.id.nav_wishlist -> true
                 R.id.nav_profile -> {
                     startActivity(Intent(this, ProfileActivity::class.java))
                     finish()

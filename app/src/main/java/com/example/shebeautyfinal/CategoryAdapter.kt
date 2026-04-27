@@ -4,6 +4,7 @@ import android.content.Intent
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.example.shebeautyfinal.databinding.ItemCategoryBinding
 
 class CategoryAdapter(private val categories: List<Category>) :
@@ -20,13 +21,19 @@ class CategoryAdapter(private val categories: List<Category>) :
         val category = categories[position]
         holder.binding.categoryName.text = category.name
         
-        // કેટેગરી આઇકોન સેટ કરવા (તમે drawable માંથી સેટ કરી શકો છો)
-        when(category.name) {
-            "Makeup" -> holder.binding.categoryImage.setImageResource(android.R.drawable.ic_menu_camera)
-            "Skincare" -> holder.binding.categoryImage.setImageResource(android.R.drawable.ic_menu_gallery)
-            "Haircare" -> holder.binding.categoryImage.setImageResource(android.R.drawable.ic_menu_manage)
-            "Fragrance" -> holder.binding.categoryImage.setImageResource(android.R.drawable.ic_menu_send)
+        // કેટેગરી માટે પાછા જૂના આઇકોન્સ સેટ કરવા
+        val iconUrl = when(category.name) {
+            "Makeup" -> "https://cdn-icons-png.flaticon.com/128/3163/3163195.png"
+            "Skincare" -> "https://cdn-icons-png.flaticon.com/128/2553/2553642.png"
+            "Haircare" -> "https://cdn-icons-png.flaticon.com/128/3163/3163231.png"
+            "Fragrance" -> "https://cdn-icons-png.flaticon.com/128/3059/3059439.png"
+            "Bath & Body" -> "https://cdn-icons-png.flaticon.com/128/3163/3163212.png"
+            else -> "https://cdn-icons-png.flaticon.com/128/3163/3163195.png"
         }
+
+        Glide.with(holder.itemView.context)
+            .load(iconUrl)
+            .into(holder.binding.categoryImage)
 
         holder.binding.root.setOnClickListener {
             val intent = Intent(holder.itemView.context, CategoryActivity::class.java)
